@@ -18,7 +18,7 @@ class ChatBook:
         if user_input == "1":
             self.signup()
         elif user_input == "2":
-            pass
+            self.signin()
         elif user_input == "3":
             pass
         elif user_input == "4":
@@ -34,7 +34,26 @@ class ChatBook:
         print("Sign Up successful !")
         print("\n")
         self.menu()
-        
+    
+    def signin(self):
+    
+        if self.login_status == False:
+            if(self.username == "" and self.password == ""):
+                print("Account does not exist, Please signup")
+                self.menu()
+            else:
+                email_id = input("Enter you email id : ")
+                passwd = input("Enter you passwd : ")
+                if(email_id != self.username or self.password != passwd):
+                    print("Incorrect username/password")
+                    self.signin()
+                else:
+                    print("Successfully Signed In !")
+                    self.login_status = True
+                    self.menu()
+        else:
+            print("You are already logged in")
+            self.menu()
 
 application = ChatBook()
 
