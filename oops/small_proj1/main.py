@@ -6,8 +6,7 @@ class ChatBook:
         self.menu()
 
     def menu(self):
-        user_input = input
-        ("""
+        user_input = input("""
             Welcome to ChatBook
             1. Press 1 to Sign up
             2. Press 2 to Sign In
@@ -16,16 +15,26 @@ class ChatBook:
             5. Exit
             Your Input : 
         """)
-        if user_input == 1:
+        if user_input == "1":
+            self.signup()
+        elif user_input == "2":
             pass
-        elif user_input == 2:
+        elif user_input == "3":
             pass
-        elif user_input == 3:
-            pass
-        elif user_input == 4:
+        elif user_input == "4":
             pass
         else:
             exit()
+
+    def signup(self):
+        email_id = input("Enter you email id : ")
+        passwd = input("Enter you passwd : ")
+        self.username = email_id
+        self.password = passwd
+        print("Sign Up successful !")
+        print("\n")
+        self.menu()
+        
 
 application = ChatBook()
 
