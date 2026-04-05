@@ -20,9 +20,17 @@ class ChatBook:
         elif user_input == "2":
             self.signin()
         elif user_input == "3":
-            pass
-        elif user_input == "4":
-            pass
+            if self.login_status == True:
+                print("You may start writing a post !")
+            else:
+                print("You have to sign in to use this feature")
+            self.menu()
+        elif user_input == "4" and self.login_status == True:
+            if self.login_status == True:
+                print("You may message a friend !")
+            else:
+                print("You have to sign in to use this feature")
+            self.menu()
         else:
             exit()
 
