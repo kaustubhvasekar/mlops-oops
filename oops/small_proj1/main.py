@@ -20,31 +20,26 @@ class ChatBook:
         elif user_input == "2":
             self.signin()
         elif user_input == "3":
-            if self.login_status == True:
-                print("You may start writing a post !")
-            else:
-                print("You have to sign in to use this feature")
-            self.menu()
-        elif user_input == "4" and self.login_status == True:
-            if self.login_status == True:
-                print("You may message a friend !")
-            else:
-                print("You have to sign in to use this feature")
-            self.menu()
+            self.write_post()
+        elif user_input == "4":
+            self.message()
         else:
+            print("nothing to show , see ya !")
             exit()
 
     def signup(self):
-        email_id = input("Enter you email id : ")
-        passwd = input("Enter you passwd : ")
-        self.username = email_id
-        self.password = passwd
-        print("Sign Up successful !")
-        print("\n")
-        self.menu()
+        if self.login_status == False:
+            email_id = input("Enter you email id : ")
+            passwd = input("Enter you passwd : ")
+            self.username = email_id
+            self.password = passwd
+            print("Sign Up successful !")
+            print("\n")
+            self.menu()
+        else:
+            print("You are already logged in, you can write a message or chat with your friend !")
     
     def signin(self):
-    
         if self.login_status == False:
             if(self.username == "" and self.password == ""):
                 print("Account does not exist, Please signup")
@@ -60,8 +55,26 @@ class ChatBook:
                     self.login_status = True
                     self.menu()
         else:
-            print("You are already logged in")
+            print("You are already logged in.")
             self.menu()
+
+    def write_post(self):
+        if self.login_status == True:
+                print("You may start writing a post !")
+                post_text = input("Write Your post : ")
+                print(f"Your post : {post_text}")
+        else:
+            print("You have to sign in to use this feature")
+        self.menu()
+
+    def message(self):
+        if self.login_status == True:
+                print("You may message a friend !")
+                your_message = input("Write Your message : ")
+                print(f"Your message : {your_message}")
+        else:
+            print("You have to sign in to use this feature")
+        self.menu()
 
 application = ChatBook()
 
